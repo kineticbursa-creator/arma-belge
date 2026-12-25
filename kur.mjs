@@ -10,8 +10,8 @@ for (const a of fs.readdirSync(B + '/gorsel')) fs.copyFileSync(`${B}/gorsel/${a}
 for (const a of ['branding.css', 'branding-desktop.css', 'branding-tablet.css', 'branding-mobile.css']) yaz(`${D}/${a}`, (fs.existsSync(`${D}/${a}`) ? oku(`${D}/${a}`) : '') + '\n' + oku(B + '/tema/arma.css'));
 // Diller: yalnız Türkçe ve İngilizce
 const dil = (a) => /^(tr|en)([-_.]|$)/.test(a);
-const loc = D + '/l10n/localizations.json'; const lj = JSON.parse(oku(loc)); for (const k of Object.keys(lj)) if (!dil(k)) delete lj[k]; yaz(loc, JSON.stringify(lj));
-for (const a of fs.readdirSync(D + '/l10n')) { const m = /^(?:ui|help|locore)-(.+)\.json$/.exec(a); if (m && !dil(m[1])) fs.rmSync(`${D}/l10n/${a}`); }
+for (const a of fs.readdirSync(D + '/l10n').filter((x) => /localizations\.json$/.test(x))) { const loc = D + '/l10n/' + a, lj = JSON.parse(oku(loc)); for (const k of Object.keys(lj)) if (!dil(k)) delete lj[k]; yaz(loc, JSON.stringify(lj)); }
+for (const a of fs.readdirSync(D + '/l10n')) { const m = /^(?:ui|help|locore)-(.+)\.json$/.exec(a); if (m && m[1] !== 'localizations' && !dil(m[1])) fs.rmSync(`${D}/l10n/${a}`); }
 const AD_RE = /(Copyright[^\n]{0,60}?the )?Collabora Office(?: Development Edition)?(?: \(CODE\)| for Web)?(?! contributors)/g, ADRES = 'https://github.com/kineticbursa-creator/arma-belge';
 const temiz = (m) => m.replace(AD_RE, (t, c) => (c ? t : AD)).replace(/https?:\/\/(?:(?!gerrit)[a-z]+\.)?collabora(?:office|online)\.(?:com|org)[^\s'"`<>\\)]*/g, ADRES);
 const gez = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? gez(`${d}/${e.name}`) : [`${d}/${e.name}`]));
