@@ -1,0 +1,17 @@
+name: Keşif
+on: {push: {branches: [main], paths: ['.github/workflows/kesif.yml']}}
+permissions: {contents: read}
+jobs:
+  kesif:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          nproc; free -g; df -h /
+          git clone -q --depth 1 --branch cp-26.04.7-1 --filter=blob:none --no-checkout https://gerrit.collaboraoffice.com/online o; cd o; git log -1 --format='%H %cd %s'; git ls-tree -r -l HEAD | awk '{s+=$4} END {print s/1e9 " GB"}'
+          git sparse-checkout set --no-cone '/*' '!/engine/' '/engine/distro-configs/' '/engine/instsetoo_native/util/' '/engine/configure.ac' '/engine/setup_native/' '/engine/officecfg/registry/data/org/openoffice/Setup.xcu' '/engine/officecfg/registry/data/org/openoffice/VCL.xcu'; git checkout -q
+          d() { echo "##DOSYA $1"; sed -n "${2:-1,400}p" "$1"; }
+          d docker/from-source/build.sh; d docker/from-source/Ubuntu; d engine/distro-configs/CPLinux-LOKit.conf; d engine/distro-configs/CPLinuxCommon.conf; d engine/distro-configs/Langs.conf 1,30; d browser/branding/brand.sh; d browser/branding/README.md
+          echo '##ARA configure'; sed -n 285,325p configure.ac; sed -n 385,425p configure.ac; sed -n 1280,1345p configure.ac
+          echo '##ARA motor adi'; grep -nE 'PRODUCTNAME|with_product_name|with-product-name|OOO_VENDOR|with-vendor|with-branding|intro|about' engine/configure.ac | head -60; grep -rnil collabora engine/instsetoo_native/util engine/setup_native engine/officecfg | head -20
+          echo '##ARA program'; grep -rnI -i 'collabora' --include=*.{cpp,hpp,js,ts,html,in,am,m4,svg,json,css,sh} browser/src browser/html browser/js browser/admin browser/Makefile.am browser/images wsd kit common net coolwsd.xml.in Makefile.am coolwsd.service 2>/dev/null | grep -viE 'copyright|SPDX|github.com/Collabora|@collabora|l10n' | cut -c1-210 | head -170
+          grep -rlI -i collabora browser/l10n browser/welcome browser/images 2>/dev/null | sed 's#/[^/]*$##' | sort | uniq -c
