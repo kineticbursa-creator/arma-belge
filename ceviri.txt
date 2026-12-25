@@ -1,0 +1,436 @@
+(opens in new tab)|(yeni sekmede açılır)
+A3|A3
+A4|A4
+A5|A5
+A6|A6
+%1 is editing|%1 düzenliyor
+Actions|İşlemler
+Add Point|Nokta ekle
+Add Section|Bölüm ekle
+Add slide|Slayt ekle
+Add template|Şablon ekle
+Add to favorites|Sık kullanılanlara ekle
+After|Sonra
+Align|Hizala
+Alignment|Hizalama
+All Horizontal Lines|Tüm yatay çizgiler
+Allow|İzin ver
+Animation|Animasyon
+Animations|Animasyonlar
+Another user is editing|Başka bir kullanıcı düzenliyor
+Applied Animations|Uygulanan animasyonlar
+Apply to All Slides|Tüm slaytlara uygula
+Area|Alan
+Arrange|Yerleştir
+Auto Spell Check|Otomatik yazım denetimi
+AutoSum|Otomatik toplam
+Back|Geri
+Back to document|Belgeye dön
+Background Image|Arka plan resmi
+Banded Columns|Şeritli sütunlar
+Banded Rows|Şeritli satırlar
+Before|Önce
+Best|En iyi
+Blank Document|Boş belge
+Blank Presentation|Boş sunu
+Blank Spreadsheet|Boş tablo
+Bottom|Alt
+Bottom Border|Alt kenarlık
+Bottom Left|Sol alt
+Bottom Right|Sağ alt
+Browse|Gözat
+Business Letter|İş mektubu
+Cannot Save Document|Belge kaydedilemiyor
+Caption|Resim yazısı
+Category|Kategori
+Cell Background|Hücre arka planı
+Cell Selection|Hücre seçimi
+Cell value|Hücre değeri
+Cells|Hücreler
+Center|Ortala
+Character|Karakter
+Chart|Grafik
+Checking...|Denetleniyor...
+Choose an emoji|Emoji seçin
+Choose file…|Dosya seç…
+Clean Up|Temizle
+Clean Up Data|Verileri temizle
+Clear Style|Stili temizle
+Click to collapse|Daraltmak için tıklayın
+Click to expand|Genişletmek için tıklayın
+Clipboard|Pano
+Close Panel|Paneli kapat
+Close Path|Yolu kapat
+Close without saving|Kaydetmeden kapat
+Collaborative editing|Birlikte düzenleme
+Color Scale|Renk ölçeği
+Color palette|Renk paleti
+Comment by {0}: {1}|{0} kişisinin açıklaması: {1}
+Comment on Change|Değişikliğe açıklama yaz
+Comments|Açıklamalar
+Comments list|Açıklama listesi
+Compare Changes|Değişiklikleri karşılaştır
+Compare Document...|Belge karşılaştır...
+Compare Local Document|Bilgisayardaki belgeyle karşılaştır
+Confirm password|Şifreyi yeniden yazın
+Connected|Bağlı
+Content control|İçerik denetimi
+Copy to clipboard|Panoya kopyala
+Copying to clipboard|Panoya kopyalanıyor
+Could not open|Açılamadı
+Current Version|Şimdiki sürüm
+Curves|Eğriler
+Custom|Özel
+Custom Margins…|Özel kenar boşlukları…
+Cut|Kes
+Dark|Koyu
+Data Bar|Veri çubuğu
+Data Tools|Veri araçları
+Date & Time|Tarih ve saat
+Default View|Varsayılan görünüm
+Delete Single Sparkline|Tek mini grafiği sil
+Delete pages|Sayfaları sil
+Delete section|Bölümü sil
+Delete slides|Slaytları sil
+Delete {0}|{0} sil
+Deletion|Silme
+Design|Tasarım
+Dictionaries|Sözlükler
+Disable Animations|Animasyonları kapat
+Disconnected|Bağlantı kesildi
+Distribute|Dağıt
+Do you want to proceed?|Devam edilsin mi?
+Document Info|Belge bilgisi
+Document name|Belge adı
+Document not available|Belge kullanılamıyor
+Document template|Belge şablonu
+Done|Bitti
+Down|Aşağı
+Drop-down list|Açılır liste
+Duplicate Style|Stili çoğalt
+Duration|Süre
+ERROR|HATA
+Edit Points|Noktaları düzenle
+Edit in Formula Bar|Formül çubuğunda düzenle
+Editing|Düzenleme
+Editing Mode|Düzenleme modu
+Effect|Efekt
+Effects|Efektler
+Electronic Signature|Elektronik imza
+Embedded objects|Gömülü nesneler
+Enable Animations|Animasyonları aç
+Enabled|Açık
+End Show|Gösteriyi bitir
+Endnote|Son not
+Error message|Hata iletisi
+Error: |Hata: 
+Exit|Çıkış
+Exit Sheet View|Sayfa görünümünden çık
+Expand|Genişlet
+Export|Dışa aktar
+Export Document|Belgeyi dışa aktar
+Field|Alan
+File Name|Dosya adı
+Filter|Süzgeç
+Filter Buttons|Süzgeç düğmeleri
+Financial|Finansal
+Find|Bul
+Find First|İlkini bul
+Find and Replace|Bul ve değiştir
+First|İlk
+First Column|İlk sütun
+First Slide|İlk slayt
+First line|İlk satır
+Fit to Screen|Ekrana sığdır
+Fix|Düzelt
+Follow Presentation|Sunumu izle
+Footer|Alt bilgi
+Footnote|Dipnot
+Footnote/Endnote|Dipnot / Son not
+Format Cells|Hücreleri biçimlendir
+Formula Tools|Formül araçları
+Formula bar|Formül çubuğu
+Formulas|Formüller
+Frame|Çerçeve
+Freeze|Dondur
+Function Library|İşlev kitaplığı
+Good afternoon|İyi günler
+Good afternoon, {0}|İyi günler, {0}
+Good evening|İyi akşamlar
+Good evening, {0}|İyi akşamlar, {0}
+Good morning|Günaydın
+Good morning, {0}|Günaydın, {0}
+Grayscale|Gri tonlama
+Group|Grupla
+Header|Üst bilgi
+Header & Footer|Üst bilgi ve alt bilgi
+Header Row|Üst bilgi satırı
+Heading level {0}|Başlık düzeyi {0}
+Hidden|Gizli
+Hidden slides|Gizli slaytlar
+Hide slides|Slaytları gizle
+Highlight cells with|Hücreleri vurgula
+Hyperlink|Köprü
+Icon|Simge
+Icon Set|Simge seti
+Illustrations|Çizimler
+Image Controls|Resim denetimleri
+Import Slides|Slayt al
+Import slides|Slayt al
+Info|Bilgi
+Initial Version|İlk sürüm
+Insert Function|İşlev ekle
+Insert Mode|Ekleme modu
+Insert Note|Not ekle
+Insert Slides from File...|Dosyadan slayt ekle...
+Insert a styled table|Stilli tablo ekle
+Insert comment|Açıklama ekle
+Insert slides|Slayt ekle
+Insertion|Ekleme
+Last Column|Son sütun
+Last Slide|Son slayt
+Last edited by %1 on %2|Son düzenleyen %1, %2
+Left|Sol
+Left And Right Borders|Sol ve sağ kenarlıklar
+Left Border|Sol kenarlık
+Legal|Legal
+Letter|Mektup
+Light|Açık
+Line|Çizgi
+Line Width|Çizgi kalınlığı
+Line color|Çizgi rengi
+Line number|Satır numarası
+Line style|Çizgi stili
+Lines|Çizgiler
+Link|Bağlantı
+Lists/Bullets|Listeler / Madde işaretleri
+Logical|Mantıksal
+Looking for the file...|Dosya aranıyor...
+Lookup & Reference|Arama ve başvuru
+Manage|Yönet
+Margin|Kenar boşluğu
+Master slide|Ana slayt
+Math & Trig|Matematik ve trigonometri
+Medium|Orta
+Merge & Center|Birleştir ve ortala
+Merge & Split|Birleştir ve böl
+Message input|İleti kutusu
+Message too long|İleti çok uzun
+Missing|Eksik
+Mode|Mod
+Modified Date|Değiştirilme tarihi
+More Functions|Diğer işlevler
+More Options|Diğer seçenekler
+More Paper Sizes...|Diğer kâğıt boyutları...
+More templates|Diğer şablonlar
+Move Down|Aşağı taşı
+Move Section Down|Bölümü aşağı taşı
+Move Section Up|Bölümü yukarı taşı
+Move Up|Yukarı taşı
+Multi Page View|Çok sayfa görünümü
+Name|Ad
+Name Box|Ad kutusu
+Narrow|Dar
+New Sheet View|Yeni sayfa görünümü
+New Table Style...|Yeni tablo stili...
+New conversation|Yeni konuşma
+No|Hayır
+No Borders|Kenarlık yok
+No access|Erişim yok
+No disk space left.|Diskte yer kalmadı.
+No search results found|Sonuç bulunamadı
+Not available|Kullanılamıyor
+Number Format|Sayı biçimi
+Object|Nesne
+Objects|Nesneler
+On Mouse Click|Fare tıklamasıyla
+Open|Aç
+Open Files|Dosya aç
+Open Path|Yolu aç
+Open list|Listeyi aç
+Opening file...|Dosya açılıyor...
+Options|Seçenekler
+Outer Border|Dış kenarlık
+Page Navigation|Sayfa gezintisi
+Page Width|Sayfa genişliği
+Pages|Sayfalar
+Palette|Palet
+Paragraph|Paragraf
+Paused|Duraklatıldı
+Pencil|Kalem
+Pivot Table|Özet tablo
+Placeholder|Yer tutucu
+Please wait...|Lütfen bekleyin...
+Point|Nokta
+Present|Sun
+Present to All|Herkese sun
+Present to all|Herkese sun
+Presentation template|Sunu şablonu
+Presenter View|Sunucu görünümü
+Preview of the next slide|Sonraki slaytın önizlemesi
+Previous Slide|Önceki slayt
+Progress|İlerleme
+Proofing|Yazım denetleme
+Protect|Koru
+Protect Sheet|Sayfayı koru
+Protection|Koruma
+Quit|Çık
+Recently used|Son kullanılanlar
+Reject|Reddet
+Remove Section|Bölümü kaldır
+Remove Section & Slides|Bölümü ve slaytları kaldır
+Remove Sheet View|Sayfa görünümünü kaldır
+Removed|Kaldırıldı
+Rename Section|Bölümü yeniden adlandır
+Reply to {0}|{0} kişisine yanıt ver
+Reset|Sıfırla
+Reset Tab Color|Sekme rengini sıfırla
+Results|Sonuçlar
+Retry|Yeniden dene
+Review Mode|Gözden geçirme modu
+Reviewing|Gözden geçirme
+Right|Sağ
+Right Border|Sağ kenarlık
+Save changes|Değişiklikleri kaydet
+Save {0}|{0} kaydet
+Saved %1|Kaydedildi: %1
+Search items|Öğe ara
+Search templates|Şablon ara
+Search...|Ara...
+Section|Bölüm
+See less|Daha az
+See more|Daha fazla
+Select|Seç
+Select all slides|Tüm slaytları seç
+Send|Gönder
+Send message|Gönder
+Set as Default|Varsayılan yap
+Settings saved|Ayarlar kaydedildi
+Shape Size|Şekil boyutu
+Shapes ...|Şekiller ...
+Sheet Navigation|Sayfa gezintisi
+Sheet View|Sayfa görünümü
+Sheets|Sayfalar
+Show Menu Bar|Menü çubuğunu göster
+Show Tour|Turu göster
+Show all slides|Tüm slaytları göster
+Show sheet list|Sayfa listesini göster
+Show slides|Slaytları göster
+Side by Side|Yan yana
+Simple Style|Basit stil
+Size|Boyut
+Size of selected shape|Seçili şeklin boyutu
+Skip|Geç
+Skip All|Tümünü geç
+Slide Layout|Slayt düzeni
+Slide Navigation|Slayt gezintisi
+Slide Tools|Slayt araçları
+Slide Views|Slayt görünümleri
+Slide title|Slayt başlığı
+Slide {0}|Slayt {0}
+Smileys|Yüz ifadeleri
+Sort|Sırala
+Spacing & Color|Aralık ve renk
+Speaker notes|Konuşmacı notları
+Spellcheck|Yazım denetimi
+Spelling|Yazım
+Spelling Options|Yazım seçenekleri
+Spelling and grammar|Yazım ve dil bilgisi
+Split Path|Yolu böl
+Spreadsheet|Tablo
+Spreadsheet template|Tablo şablonu
+Standard selection|Standart seçim
+Start|Başlat
+Start Slide Show|Slayt gösterisini başlat
+Status Bar Menu|Durum çubuğu menüsü
+Stop Following|İzlemeyi bırak
+Suggest Chart|Grafik öner
+Switch to Editing|Düzenlemeye geç
+Symbols|Simgeler
+Table Cell Functions|Tablo hücresi işlevleri
+Table Design|Tablo tasarımı
+Table Options|Tablo seçenekleri
+Table Styles|Tablo stilleri
+Table Styles...|Tablo stilleri...
+Table of Contents|İçindekiler tablosu
+Technical Details:|Teknik ayrıntılar:
+Template name|Şablon adı
+Templates|Şablonlar
+Text Document|Metin belgesi
+Text Tools|Metin araçları
+The document name|Belge adı
+The formula bar|Formül çubuğu
+The link is not valid.|Bağlantı geçerli değil.
+The menus|Menüler
+The sidebar|Kenar çubuğu
+The status bar|Durum çubuğu
+The tabs|Sekmeler
+The toolbar|Araç çubuğu
+Themes|Temalar
+Thickness:|Kalınlık:
+To Curve|Eğriye çevir
+To Line|Çizgiye çevir
+Tools|Araçlar
+Top|Üst
+Top And Bottom Border|Üst ve alt kenarlık
+Top Border|Üst kenarlık
+Top Left|Sol üst
+Top Right|Sağ üst
+Total Row|Toplam satırı
+Tracking|Değişiklik izleme
+Transition|Geçiş
+Transitions|Geçişler
+Translation|Çeviri
+Transparency:|Saydamlık:
+Try again|Yeniden dene
+Unfold|Aç
+Ungroup|Grubu çöz
+Unknown|Bilinmiyor
+Unlink|Bağı kaldır
+Unprotect Sheet|Sayfa korumasını kaldır
+Unsaved changes.|Kaydedilmemiş değişiklik var.
+Unsaved changes. Save|Kaydedilmemiş değişiklik var. Kaydet
+Untitled|Adsız
+Up|Yukarı
+Update links|Bağlantıları güncelle
+User|Kullanıcı
+Username|Kullanıcı adı
+Variant|Varyant
+View Changes|Değişiklikleri göster
+View Notes|Notları göster
+View Only|Yalnız görüntüleme
+Viewing|Görüntüleme
+Viewing Mode|Görüntüleme modu
+Watermark|Filigran
+Wide|Geniş
+Working...|Çalışılıyor...
+Wrap|Kaydır
+Yes|Evet
+Zoom|Yakınlaştır
+Zoom to Fit Slide|Slaytı sığdır
+circular reference|döngüsel başvuru
+comment|açıklama
+empty|boş
+formula|formül
+opened this document|bu belgeyi açtı
+range|aralık
+seconds|saniye
+started editing|düzenlemeye başladı
+text|metin
+value|değer
+{0} changed|{0} değiştirdi
+{0} of {1}|{0} / {1}
+{0} opened this document|{0} bu belgeyi açtı
+{0} slides|{0} slayt
+{0} started editing|{0} düzenlemeye başladı
+Select {0}|{0} seç
+Size and Position|Boyut ve konum
+Above:|Üstte:
+Below:|Altta:
+Before:|Önce:
+After:|Sonra:
+First:|İlk satır:
+Line Spacing:|Satır aralığı:
+SplitTable|Tabloyu böl
+TableSort|Tabloyu sırala
+No Spacing|Aralık yok

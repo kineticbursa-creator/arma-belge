@@ -1,0 +1,4 @@
+/* Arma Ofis görünümü: vurgu rengi turuncu */
+:root,[data-theme]{--co-primary-element:#c2410c;--co-primary-element-light:#ffedd5;--co-primary-element-lighter:#fff7ed;--co-text-accent:#c2410c}
+[data-doctype]{--doc-type:194,65,12!important}
+#document-header,#document-titlebar .document-logo{display:none!important}

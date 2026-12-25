@@ -1,0 +1,50 @@
+name: Düzenleyici
+# Hazır motorla programı kaynaktan derler, adını ve görünümünü koyar, marka denetiminden geçirir, dener ve imajı yayımlar.
+on:
+  push: {branches: [main], paths-ignore: [surum.env, README.md, .github/workflows/motor.yml]}
+  workflow_run: {workflows: [Motor], types: [completed]}
+  workflow_dispatch:
+permissions: {contents: read, packages: write}
+concurrency: {group: duzenleyici, cancel-in-progress: true}
+jobs:
+  derle:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: cat surum.env | grep = | grep -v '^#' >> "$GITHUB_ENV"
+      - id: motor
+        run: if gh release download "motor-$SURUM" -p motor.tar.zst -D /tmp; then echo var=1 >> $GITHUB_OUTPUT; else echo "Motor henüz hazır değil"; fi
+      - if: steps.motor.outputs.var
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup; sudo apt-get update -q; sudo apt-get install -y -q build-essential autoconf automake libtool gperf nasm bison flex python3-polib python3-lxml libcap-dev libcap2-bin libpam0g-dev libzstd-dev libpng-dev zlib1g-dev libcppunit-dev pkg-config rsync fontconfig poppler-utils > /dev/null
+          git clone -q --depth 1 --branch "$SURUM" "$KAYNAK" $HOME/online; tar --zstd -xf /tmp/motor.tar.zst -C $HOME/online/engine
+      - name: Programı derle
+        if: steps.motor.outputs.var
+        run: |
+          node kaynak.mjs $HOME/online; cd $HOME/online; E=$PWD/engine; K=$GITHUB_WORKSPACE/kok; mkdir -p $K/opt
+          ./autogen.sh > /tmp/a.txt 2>&1 || { tail -20 /tmp/a.txt; exit 1; }
+          ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --enable-silent-rules --disable-tests --disable-branding --with-app-name="Arma Ofis" --with-vendor="Arma Ofis" --with-info-url=https://github.com/kineticbursa-creator/arma-belge --with-lokit-path=$E/include --with-lo-path=/opt/collaboraoffice --with-lo-builddir=$E > /tmp/c.txt 2>&1 || { tail -40 /tmp/c.txt; exit 1; }
+          tail -30 /tmp/c.txt; make -j$(nproc) > /tmp/m.txt 2>&1 || { grep -nE 'rror' /tmp/m.txt | tail -20; tail -30 /tmp/m.txt; exit 1; }
+          DESTDIR=$K make install > /tmp/i.txt 2>&1 || { tail -30 /tmp/i.txt; exit 1; }; cp -a $E/instdir $K/opt/collaboraoffice; chmod -R a+rX $K/opt/collaboraoffice; rm -rf $K/opt/collaboraoffice/sdk
+          SASS=$PWD/browser/node_modules/.bin/sass browser/branding/brand.sh --overlay $GITHUB_WORKSPACE/tema $K/usr/share/coolwsd/browser/dist CODE
+          mkdir -p $K/usr/share/doc/arma-belge; cp COPYING THIRDPARTYLICENSES README.FILENOTICES.md $K/usr/share/doc/arma-belge/; cp browser/branding/LICENSE $K/usr/share/doc/arma-belge/TEMA-Apache-2.0; git log -1 --format="$KAYNAK $SURUM %H" > $K/usr/share/doc/arma-belge/KAYNAK
+          cd $GITHUB_WORKSPACE; node kur.mjs $K
+      - name: İmaj
+        if: steps.motor.outputs.var
+        run: docker build -q -t belge . && docker images
+      - name: Marka denetimi
+        if: steps.motor.outputs.var
+        run: bash denetle.sh
+      - name: Dene
+        if: steps.motor.outputs.var
+        run: bash dene.sh
+      - name: Yayımla
+        if: steps.motor.outputs.var && github.ref == 'refs/heads/main'
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for e in latest ${SURUM#cp-}; do docker tag belge ghcr.io/kineticbursa-creator/arma-belge:$e; docker push -q ghcr.io/kineticbursa-creator/arma-belge:$e; done
