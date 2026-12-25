@@ -28,16 +28,17 @@ jobs:
       - name: Kaynak
         run: |
           git clone -q --depth 1 --branch "$SURUM" "$KAYNAK" $HOME/online; cd $HOME/online; git log -1 --format='%H %cd'; df -h /
+          git clone -q --depth 1 --branch "$CEVIRI_SURUM" --no-checkout "$CEVIRI" engine/translations; cd engine/translations; git sparse-checkout set --no-cone '/*' '!/source/*' '/source/tr/'; git checkout -q; ls; ls source; ls source/tr | wc -l
       - name: Ayarla
         run: |
           cd $HOME/online/engine
           ./autogen.sh --with-distro=CPLinux-LOKit --with-lang="en-US tr" --with-product-name="Arma Ofis" --with-vendor="Arma Ofis" --disable-epm --without-package-format --disable-symbols --enable-ccache --with-parallelism=$(nproc) > /tmp/ayar.txt 2>&1 || { tail -40 /tmp/ayar.txt; exit 1; }
-          tail -15 /tmp/ayar.txt
+          tail -8 /tmp/ayar.txt; ! grep -- '--with-lang is not supported' /tmp/ayar.txt
       - name: Derle
         run: |
           cd $HOME/online/engine; (while sleep 600; do echo "$(date +%H:%M) $(find workdir/CxxObject workdir/GenCxxObject -name '*.o' 2>/dev/null | wc -l) nesne, $(df -h / | awk 'END{print $4}') boş"; done) & B=$!
           K=0; timeout 315m make > /tmp/derle.txt 2>&1 || K=$?; kill $B; ccache -s | head -12
-          if [ $K != 0 ]; then grep -nE 'error:|Error [0-9]|\*\*\*' /tmp/derle.txt | tail -20; tail -30 /tmp/derle.txt | cut -c1-300; exit $K; fi; du -sh instdir workdir
+          if [ $K != 0 ]; then grep -nE 'error:|Error [0-9]|\*\*\*' /tmp/derle.txt | tail -20; tail -30 /tmp/derle.txt | cut -c1-300; exit $K; fi; du -sh instdir workdir; ls instdir/share/registry/res/registry_tr.xcd instdir/program/resource/tr
       - if: always()
         uses: actions/cache/save@v4
         with:
@@ -49,7 +50,8 @@ jobs:
       - name: Paketle
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          cd $HOME/online/engine; L=(instdir include config_host.mk config_host workdir/UnpackedTarball/poco workdir/UnpackedTarball/zstd workdir/UnpackedTarball/libpng workdir/UnpackedTarball/openssl workdir/UnpackedTarball/expat workdir/UnpackedTarball/zlib workdir/LinkTarget/StaticLibrary); V=(); for y in "${L[@]}"; do if [ -e "$y" ]; then V+=("$y"); else echo "yok: $y"; fi; done
-          tar -cf - "${V[@]}" | zstd -T0 -12 -q > /tmp/motor.tar.zst; ls -la /tmp/motor.tar.zst; cd $GITHUB_WORKSPACE
+          cd $HOME/online/engine; du -sm workdir/* | sort -rn | head -40; ls -d config* Makefile autogen* bin 2>/dev/null | tr '\n' ' '
+          D=(); for y in workdir/UnpackedTarball/*; do case ${y##*/} in poco*|zstd*|libpng*|openssl*|expat*|zlib*) ;; *) D+=(--exclude="$y");; esac; done; for y in CxxObject GenCxxObject CObject GenCObject Dep AsmObject GenNasmObject Module CustomTarget/i18npool ExternalProject UnoApiHeadersTarget/offapi CppunitTest LinkTarget/Library LinkTarget/CppunitTest; do D+=(--exclude="workdir/$y"); done
+          tar -cf - "${D[@]}" $(ls -d config* autogen* instdir include workdir) | zstd -T0 -12 -q > /tmp/motor.tar.zst; ls -la /tmp/motor.tar.zst; cd $GITHUB_WORKSPACE
           gh release view "motor-$SURUM" >/dev/null 2>&1 || gh release create "motor-$SURUM" --title "Motor $SURUM" --notes "Belge motoru, $KAYNAK deposunun $SURUM etiketinden derlendi (MPL 2.0)." --latest=false
           gh release upload "motor-$SURUM" /tmp/motor.tar.zst --clobber
