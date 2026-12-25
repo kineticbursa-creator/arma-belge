@@ -32,6 +32,8 @@ jobs:
         run: |
           git clone -q --depth 1 --branch "$SURUM" "$KAYNAK" $HOME/online; cd $HOME/online; git log -1 --format='%H %cd'; df -h /
           git clone -q --depth 1 --branch "$CEVIRI_SURUM" --no-checkout "$CEVIRI" engine/translations; cd engine/translations; git sparse-checkout set --no-cone '/*' '!/source/*' '/source/tr/'; git checkout -q; ls; ls source; ls source/tr | wc -l
+      - name: Ürün adını koy (derlemeden önce)
+        run: node kaynak.mjs $HOME/online
       - name: Ayarla
         run: |
           cd $HOME/online/engine
@@ -44,7 +46,7 @@ jobs:
           if [ $K != 0 ]; then grep -nE 'error:|Error [0-9]|\*\*\*' /tmp/derle.txt | tail -20; tail -30 /tmp/derle.txt | cut -c1-300; exit $K; fi; du -sh instdir workdir; ls instdir/share/registry/res/registry_tr.xcd instdir/program/resource/tr
       - name: Programı derle
         run: |
-          node kaynak.mjs $HOME/online; cd $HOME/online; E=$PWD/engine; K=$GITHUB_WORKSPACE/kok; mkdir -p $K/opt
+          cd $HOME/online; E=$PWD/engine; K=$GITHUB_WORKSPACE/kok; mkdir -p $K/opt
           ./autogen.sh > /tmp/a.txt 2>&1 || { tail -20 /tmp/a.txt; exit 1; }
           ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --enable-silent-rules --disable-tests --disable-branding --with-app-name="Arma Ofis" --with-vendor="Arma Ofis" --with-info-url=https://github.com/kineticbursa-creator/arma-belge --with-lokit-path=$E/include --with-lo-path=/opt/collaboraoffice --with-lo-builddir=$E CC="ccache gcc" CXX="ccache g++" > /tmp/c.txt 2>&1 || { tail -40 /tmp/c.txt; exit 1; }
           tail -30 /tmp/c.txt; make -j$(nproc) > /tmp/m.txt 2>&1 || { grep -nE 'rror' /tmp/m.txt | tail -20; tail -30 /tmp/m.txt; exit 1; }
