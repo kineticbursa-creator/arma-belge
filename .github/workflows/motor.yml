@@ -1,0 +1,55 @@
+name: Motor
+# Belge motorunu (LibreOffice çekirdeği) kaynaktan derler ve "motor-<sürüm>" sürümüne koyar. Uzun sürer; yarıda kalırsa yeniden çalıştırınca ccache ile kaldığı yerden sürer.
+on:
+  push: {branches: [main], paths: [surum.env, .github/workflows/motor.yml]}
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: motor, cancel-in-progress: true}
+jobs:
+  motor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    env: {CCACHE_DIR: /mnt/ccache, CCACHE_MAXSIZE: 6G, CCACHE_COMPRESS: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat surum.env | grep = | grep -v '^#' >> "$GITHUB_ENV"
+      - name: Yer aç ve gerekenleri kur
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium
+          sudo mkdir -p /mnt/ccache && sudo chown -R $USER /mnt/ccache; nproc; free -g; df -h / /mnt
+          sudo apt-get update -q; sudo apt-get install -y -q build-essential git zip unzip ccache autoconf automake libtool gperf nasm xsltproc flex bison uuid-dev ninja-build meson pkg-config wget rsync python3-dev python3-polib python3-lxml python3-setuptools libcap-dev libcap2-bin libpam0g-dev libzstd-dev libpng-dev zlib1g-dev libcppunit-dev libkrb5-dev libxml2-utils libarchive-zip-perl libfontconfig-dev fontconfig > /dev/null
+      - uses: actions/cache/restore@v4
+        with:
+          path: /mnt/ccache
+          key: ccache-${{ env.SURUM }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ccache-${{ env.SURUM }}-
+            ccache-
+      - name: Kaynak
+        run: |
+          git clone -q --depth 1 --branch "$SURUM" "$KAYNAK" $HOME/online; cd $HOME/online; git log -1 --format='%H %cd'; df -h /
+      - name: Ayarla
+        run: |
+          cd $HOME/online/engine
+          ./autogen.sh --with-distro=CPLinux-LOKit --with-lang="en-US tr" --with-product-name="Arma Ofis" --with-vendor="Arma Ofis" --disable-epm --without-package-format --disable-symbols --enable-ccache --with-parallelism=$(nproc) > /tmp/ayar.txt 2>&1 || { tail -40 /tmp/ayar.txt; exit 1; }
+          tail -15 /tmp/ayar.txt
+      - name: Derle
+        run: |
+          cd $HOME/online/engine; (while sleep 600; do echo "$(date +%H:%M) $(find workdir/CxxObject workdir/GenCxxObject -name '*.o' 2>/dev/null | wc -l) nesne, $(df -h / | awk 'END{print $4}') boş"; done) & B=$!
+          K=0; timeout 315m make > /tmp/derle.txt 2>&1 || K=$?; kill $B; ccache -s | head -12
+          if [ $K != 0 ]; then grep -nE 'error:|Error [0-9]|\*\*\*' /tmp/derle.txt | tail -20; tail -30 /tmp/derle.txt | cut -c1-300; exit $K; fi; du -sh instdir workdir
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /mnt/ccache
+          key: ccache-${{ env.SURUM }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Marka denetimi için liste
+        run: |
+          cd $HOME/online/engine/instdir; echo "## adında geçen"; find . -iname '*collabora*' | head -40; echo "## içinde geçen"; grep -rlia collabora . | head -60 || true; cat program/versionrc program/bootstraprc || true
+      - name: Paketle
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd $HOME/online/engine; L=(instdir include config_host.mk config_host workdir/UnpackedTarball/poco workdir/UnpackedTarball/zstd workdir/UnpackedTarball/libpng workdir/UnpackedTarball/openssl workdir/UnpackedTarball/expat workdir/UnpackedTarball/zlib workdir/LinkTarget/StaticLibrary); V=(); for y in "${L[@]}"; do if [ -e "$y" ]; then V+=("$y"); else echo "yok: $y"; fi; done
+          tar -cf - "${V[@]}" | zstd -T0 -12 -q > /tmp/motor.tar.zst; ls -la /tmp/motor.tar.zst; cd $GITHUB_WORKSPACE
+          gh release view "motor-$SURUM" >/dev/null 2>&1 || gh release create "motor-$SURUM" --title "Motor $SURUM" --notes "Belge motoru, $KAYNAK deposunun $SURUM etiketinden derlendi (MPL 2.0)." --latest=false
+          gh release upload "motor-$SURUM" /tmp/motor.tar.zst --clobber
