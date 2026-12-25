@@ -1,0 +1,12 @@
+name: Kaynak oku
+on: {push: {branches: [oku]}}
+permissions: {contents: read}
+jobs:
+  oku:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - shell: bash
+        run: |
+          echo "##BAS"
+          git clone -q --depth 1 --branch cp-26.04.7-1 --no-checkout https://gerrit.collaboraoffice.com/online o; cd o; git grep -nI 'automate formula extension' HEAD -- engine/sc engine/officecfg | cut -c1-300; git grep -nI -A3 'profile that Collabora' HEAD -- common; git grep -nI 'sdk.collaboraonline' HEAD -- browser/src browser/js | cut -c1-240 | tail -12; git grep -nI -A6 'productKitVersion\|"productName"' HEAD -- wsd kit | head -20
