@@ -5,4 +5,11 @@ export const adla = (s) => s.replace(/Collabora Office Development Edition(?: \(
 for (const a of ['wsd/COOLWSD.cpp', 'wsd/McpServer.cpp', 'wsd/AIChatSession.cpp', 'browser/src/app/Util.ts', 'browser/html/cool.html.m4', 'browser/admin/adminSettings.html', 'browser/admin/adminIntegratorSettings.html.m4']) {
   const y = `${K}/${a}`, s = fs.readFileSync(y, 'utf8'), n = s.split('\n').map((l) => (/contributors|SPDX/.test(l) ? l : adla(l))).join('\n'); if (n === s) throw new Error('ürün adı bulunamadı: ' + a); fs.writeFileSync(y, n);
 }
+// Araçların ve motorun yazıları: hangi dosyada geçtiğine bakılmaz, yalnız çift tırnak içindeki yazılar değişir.
+const gez = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? gez(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+let n = 0; for (const d of ['wsd', 'kit', 'common', 'net', 'tools', 'engine/sc/inc', 'engine/sc/source/ui', 'engine/svx/inc', 'engine/svx/source', 'engine/include', 'engine/vcl/uiconfig', 'engine/svx/uiconfig', 'engine/sfx2']) for (const y of fs.existsSync(`${K}/${d}`) ? gez(`${K}/${d}`) : []) {
+  if (!/\.(cpp|cxx|hpp|hxx|hrc|h|ui)$/.test(y)) continue; const s = fs.readFileSync(y, 'utf8'); if (!/Collabora O/.test(s)) continue;
+  const t = s.split('\n').map((l) => (/contributors|SPDX|part of the|^\s*(\/\/|\*|#\s*include|\/\*)/.test(l) ? l : y.endsWith('.ui') ? adla(l) : l.replace(/"(?:[^"\\]|\\.)*"/g, (q) => adla(q).replace(/Collabora Online(?! contributors)/g, AD)))).join('\n'); if (t !== s) { fs.writeFileSync(y, t); n++; console.log('ad:', y.slice(K.length + 1)); }
+}
+const fs1 = `${K}/wsd/FileServer.cpp`; fs.writeFileSync(fs1, fs.readFileSync(fs1, 'utf8').replace(/^.*appendDirectiveUrl\("img-src", "https:\/\/www\.collaboraoffice\.com\/"\);.*\n/m, ''));
 const u = `${K}/browser/src/app/Util.ts`; fs.writeFileSync(u, fs.readFileSync(u, 'utf8').replace('https://www.collaboraoffice.org/post/faq/', 'https://github.com/kineticbursa-creator/arma-belge'));
