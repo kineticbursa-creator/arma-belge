@@ -1,6 +1,6 @@
 #!/bin/bash
 # Kısa deneme: açılıyor mu, adı doğru mu, Word ve Excel dosyasını çevirebiliyor mu, kaydedilen dosyada ürün adı ne?
-set -e; docker run -d --name d -p 9980:9980 --cap-add MKNOD belge --o:ssl.enable=false --o:net.post_allow.host[0]=.* --o:logging.level=warning > /dev/null
+set -e; docker run -d --name dene -p 9980:9980 --cap-add MKNOD ${IMAJ:-belge} --o:ssl.enable=false --o:net.post_allow.host[0]=.* --o:logging.level=warning > /dev/null
 for i in $(seq 40); do curl -fs localhost:9980/hosting/discovery > /dev/null && break; sleep 2; done; curl -fs localhost:9980/hosting/capabilities | tee /tmp/y.json; echo; ! grep -qi collabora /tmp/y.json
 python3 - <<'P'
 import zipfile
@@ -9,4 +9,4 @@ P
 printf 'Ürün,Adet\nSilindir,5\n' > /tmp/a.csv
 curl -fs -F data=@/tmp/a.docx localhost:9980/cool/convert-to/pdf -o /tmp/a.pdf; pdftotext /tmp/a.pdf - | grep 'şığüöç 4821'; pdfinfo /tmp/a.pdf | grep -E 'Creator|Producer'
 for f in docx:docx csv:xlsx docx:odt; do curl -fs -F data=@/tmp/a.${f%:*} localhost:9980/cool/convert-to/${f#*:} -o /tmp/b.${f#*:}; echo "== ${f#*:}"; unzip -p /tmp/b.${f#*:} docProps/app.xml meta.xml 2>/dev/null | grep -oE '<(Application|meta:generator)>[^<]*' ; done | tee /tmp/ad.txt; ! grep -qi collabora /tmp/ad.txt
-docker exec d sh -c 'ls /opt/cool/systemplate/usr/share/hunspell 2>/dev/null | head; ls /usr/share/hunspell | head -4'; docker logs d 2>&1 | grep -iE 'ERR|WRN' | head -10; docker stats --no-stream d
+docker exec dene sh -c 'ls /opt/cool/systemplate/usr/share/hunspell 2>/dev/null | head; ls /usr/share/hunspell | head -4'; docker logs dene 2>&1 | grep -iE 'ERR|WRN' | head -10; docker stats --no-stream dene

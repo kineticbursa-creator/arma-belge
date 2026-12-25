@@ -2,7 +2,7 @@ name: Düzenleyici
 # Motoru (LibreOffice çekirdeği) ve programı aynı kaynaktan derler, adını ve görünümünü koyar, marka denetiminden geçirir, dener ve imajı yayımlar.
 # İlk derleme üç saatten uzun sürer; sonrakiler ccache ile yarım saat kadar. Yarıda kalırsa yeniden çalıştırınca kaldığı yerden sürer.
 on:
-  push: {branches: [main], paths-ignore: [README.md]}
+  push: {branches: [main], paths-ignore: [README.md, dene.sh, .github/workflows/dene.yml]}
   workflow_dispatch:
 permissions: {contents: read, packages: write}
 concurrency: {group: duzenleyici, cancel-in-progress: true}
@@ -63,6 +63,10 @@ jobs:
         run: docker build -q -t belge . && docker images
       - name: Marka denetimi
         run: bash denetle.sh
+      - name: Aday olarak yayımla (deneme geçmeden kullanılmaz)
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag belge ghcr.io/kineticbursa-creator/arma-belge:aday; docker push -q ghcr.io/kineticbursa-creator/arma-belge:aday
       - name: Dene
         run: bash dene.sh
       - name: Yayımla

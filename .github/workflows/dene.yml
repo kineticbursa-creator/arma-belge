@@ -1,0 +1,16 @@
+name: Dene
+# Son aday imajı baştan derlemeden dener; geçerse yayımlar.
+on:
+  push: {branches: [main], paths: [dene.sh, .github/workflows/dene.yml]}
+  workflow_dispatch:
+permissions: {contents: read, packages: write}
+jobs:
+  dene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          grep = surum.env | grep -v '^#' >> "$GITHUB_ENV"; echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin; docker pull -q ghcr.io/kineticbursa-creator/arma-belge:aday; sudo apt-get install -y -q poppler-utils > /dev/null
+      - run: IMAJ=ghcr.io/kineticbursa-creator/arma-belge:aday bash dene.sh
+      - run: for e in latest ${SURUM#cp-}; do docker tag ghcr.io/kineticbursa-creator/arma-belge:aday ghcr.io/kineticbursa-creator/arma-belge:$e; docker push -q ghcr.io/kineticbursa-creator/arma-belge:$e; done
